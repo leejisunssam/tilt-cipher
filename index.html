@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔐 기울여 보기 암호 — 눕혀야 보이는 영어 숫자 암호</title>
+<meta name="description" content="대탈출 유전자 은행 퍼즐처럼, 눕혀서 봐야 영어 글씨가 보이는 아나모픽 숫자 암호를 만드는 도구">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131c36'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle'%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-icon" aria-hidden="true">🔐</span>
+    <div class="brand-text">
+      <h1>기울여 보기 암호</h1>
+      <p>눕혀야 영어 글씨가 보이는 숫자 암호 생성기</p>
+    </div>
+  </div>
+  <div class="digit-strip" aria-hidden="true">
+    <span>0 ZERO</span><span>1 ONE</span><span>2 TWO</span><span>3 THREE</span><span>4 FOUR</span>
+    <span>5 FIVE</span><span>6 SIX</span><span>7 SEVEN</span><span>8 EIGHT</span><span>9 NINE</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ─────────────────────────── 설정 패널 ─────────────────────────── -->
+  <section class="panel controls" id="controls" aria-label="암호 설정">
+
+    <div class="mode-tabs" role="tablist" aria-label="암호 모드">
+      <button class="mode-tab" role="tab" id="tabTwo" aria-selected="true" data-mode="two" type="button">
+        <span class="tab-title">2방향</span>
+        <span class="tab-sub">90° 회전 · 숫자 4개 + 4개</span>
+      </button>
+      <button class="mode-tab" role="tab" id="tabOne" aria-selected="false" data-mode="one" type="button">
+        <span class="tab-title">1방향</span>
+        <span class="tab-sub">눕혀 보기 · 숫자 4개</span>
+      </button>
+    </div>
+
+    <div class="field-group" id="group1">
+      <label class="field-label" for="digits1">
+        <span class="step-badge">①</span>
+        <span id="label1">아래에서 눕혀 보면 보이는 숫자</span>
+      </label>
+      <input id="digits1" class="digit-input" type="text" inputmode="numeric" pattern="[0-9]*"
+             maxlength="4" value="7553" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-describedby="word1 note1" placeholder="0000">
+      <div class="field-meta">
+        <span class="word-preview" id="word1">SEVEN FIVE FIVE THREE</span>
+        <span class="field-note" id="note1" role="status"></span>
+      </div>
+    </div>
+
+    <div class="field-group" id="group2">
+      <label class="field-label" for="digits2">
+        <span class="step-badge">②</span>
+        <span id="label2">90° 돌려서 눕혀 보면 보이는 숫자</span>
+      </label>
+      <input id="digits2" class="digit-input" type="text" inputmode="numeric" pattern="[0-9]*"
+             maxlength="4" value="7932" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-describedby="word2 note2" placeholder="0000">
+      <div class="field-meta">
+        <span class="word-preview" id="word2">SEVEN NINE THREE TWO</span>
+        <span class="field-note" id="note2" role="status"></span>
+      </div>
+      <div class="rot-row">
+        <span class="rot-label">종이(화면)를 돌리는 방향</span>
+        <div class="seg" id="rotDirSeg" role="group" aria-label="회전 방향">
+          <button type="button" class="seg-btn active" data-rot="cw" aria-pressed="true">시계 방향 ↻</button>
+          <button type="button" class="seg-btn" data-rot="ccw" aria-pressed="false">반시계 방향 ↺</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="preset-row" aria-label="빠른 예시">
+      <span class="preset-label">예시</span>
+      <button type="button" class="chip" data-preset="7553|7932">대탈출 7553 · 7932</button>
+      <button type="button" class="chip" data-preset="1234|9087">1234 · 9087</button>
+      <button type="button" class="chip" data-preset="0000|8888">0000 · 8888</button>
+    </div>
+
+    <fieldset class="options">
+      <legend>글자 모양 · 교란</legend>
+
+      <div class="opt-line">
+        <label class="opt-name" for="optStretch">늘리기 비율</label>
+        <input type="range" id="optStretch" min="4" max="16" step="0.5" value="8">
+        <output id="outStretch" for="optStretch">×8</output>
+      </div>
+      <div class="opt-line">
+        <label class="opt-name" for="optWeight">획 두께</label>
+        <input type="range" id="optWeight" min="0.7" max="1.6" step="0.05" value="1">
+        <output id="outWeight" for="optWeight">보통</output>
+      </div>
+      <div class="opt-line">
+        <span class="opt-name">교란 격자</span>
+        <div class="seg" id="gridSeg" role="group" aria-label="교란 격자">
+          <button type="button" class="seg-btn" data-grid="0" aria-pressed="false">없음</button>
+          <button type="button" class="seg-btn active" data-grid="1" aria-pressed="true">보통</button>
+          <button type="button" class="seg-btn" data-grid="2" aria-pressed="false">강함</button>
+        </div>
+      </div>
+      <div class="opt-toggles">
+        <label class="toggle">
+          <input type="checkbox" id="optSpaces" checked>
+          <span>단어 사이 공백</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="optHint" checked>
+          <span>힌트 문구 · 화살표 (PNG · 인쇄)</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="export-row">
+      <button type="button" class="btn primary" id="btnPng">⬇ PNG 저장</button>
+      <button type="button" class="btn" id="btnPrint">🖨 A4 인쇄</button>
+    </div>
+    <p class="export-note">PNG 2400×2400px · 사방 200px 여백 포함(인쇄해도 잘리지 않음)</p>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ─────────────────────────── 미리보기 패널 ─────────────────────────── -->
+  <section class="panel preview" aria-label="미리보기">
+    <div class="view-tabs" role="group" aria-label="미리보기 시점">
+      <button type="button" class="view-btn active" data-view="front" aria-pressed="true">정면</button>
+      <button type="button" class="view-btn" data-view="tilt" aria-pressed="false"><span class="v-num">①</span> 아래에서 눕혀 보기</button>
+      <button type="button" class="view-btn" data-view="rot" id="viewRotBtn" aria-pressed="false"><span class="v-num">②</span> 90° 돌려서 눕혀 보기</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="tilt-wrap" id="tiltWrap">
+        <div class="paper-rot" id="paperRot">
+          <canvas id="puzzle" width="2000" height="2000" aria-label="기울여 보기 암호 그림"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="tilt-row">
+      <label class="opt-name" for="optTilt">눕히기 각도</label>
+      <input type="range" id="optTilt" min="0" max="88" step="0.5" value="82.5">
+      <output id="outTilt" for="optTilt">82.5°</output>
+    </div>
+    <div class="tilt-hint">
+      <span id="oneToOne">지금 비율로 1:1이 되는 각도: 82.8°</span>
+      <button type="button" class="link-btn" id="btnFit">그 각도로 맞추기</button>
+    </div>
+
+    <p class="view-caption" id="viewCaption" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>정면에서는 세로로 늘어난 막대·블록 무늬로 보이고, 아래쪽 가장자리에서 화면(종이)을 눕혀야 글씨가 1:1로 압축되어 나타납니다.</p>
+  <p>인쇄한 종이는 책상에 눕혀 눈높이를 낮추고 아래쪽에서 바라보면 가장 선명해요.</p>
+</footer>
+
+<!-- 인쇄 전용 (화면에서는 숨김) -->
+<div class="print-sheet" id="printSheet" aria-hidden="true">
+  <h1 class="print-title">기울여 보기 암호</h1>
+  <canvas id="printCanvas" width="2000" height="2000"></canvas>
+  <div class="print-hint" id="printHint"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
