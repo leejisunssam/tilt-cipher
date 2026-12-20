@@ -51,7 +51,7 @@ button { cursor: pointer; }
 
 /* ───────────────────────────── 헤더 ───────────────────────────── */
 .app-header {
-  max-width: 1140px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 22px 20px 14px;
   display: flex;
@@ -112,11 +112,11 @@ button { cursor: pointer; }
 
 /* ───────────────────────────── 레이아웃 ───────────────────────────── */
 .layout {
-  max-width: 1140px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 6px 20px 28px;
   display: grid;
-  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
   gap: 22px;
   align-items: start;
 }
@@ -348,11 +348,28 @@ button { cursor: pointer; }
 
 .opt-line {
   display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) 58px;
+  grid-template-columns: 88px minmax(0, 1fr) 64px;
   align-items: center;
   gap: 10px;
   padding: 5px 0;
 }
+
+.level-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 9px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.level-row .opt-name,
+.opt-line .opt-name,
+.tilt-row .opt-name { white-space: nowrap; }
+
+.level-row .seg { flex: 1 1 auto; }
+.level-row .seg-btn { flex: 1 1 auto; text-align: center; padding: 6px 6px; font-size: .76rem; }
 
 .opt-line .opt-name { font-size: .84rem; font-weight: 700; color: #c9d4ef; }
 
@@ -516,10 +533,10 @@ input[type="range"]::-moz-range-thumb {
 .stage {
   position: relative;
   width: 100%;
-  max-width: 620px;
+  max-width: 740px;
   margin: 0 auto;
   height: 520px;
-  perspective: 2200px;
+  perspective: 8000px;
   perspective-origin: 50% 50%;
   background:
     radial-gradient(65% 60% at 50% 88%, rgba(255, 236, 170, .10), transparent 70%),
@@ -532,13 +549,13 @@ input[type="range"]::-moz-range-thumb {
 
 .tilt-wrap {
   position: absolute;
-  left: 2%;
-  right: 2%;
-  bottom: 12%;
+  left: 1%;
+  right: 1%;
+  bottom: 5%;
   aspect-ratio: 1 / 1;
   transform-origin: 50% 100%;
   transform: rotateX(var(--tilt, 0deg));
-  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), bottom .3s;
   will-change: transform;
 }
 
@@ -562,7 +579,7 @@ input[type="range"]::-moz-range-thumb {
 
 .tilt-row {
   display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) 58px;
+  grid-template-columns: 88px minmax(0, 1fr) 58px;
   align-items: center;
   gap: 10px;
   margin-top: 12px;
@@ -612,7 +629,7 @@ input[type="range"]::-moz-range-thumb {
 
 /* ───────────────────────────── 푸터 ───────────────────────────── */
 .site-footer {
-  max-width: 1140px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px 34px;
   color: #7f8db0;
@@ -672,7 +689,7 @@ input[type="range"]::-moz-range-thumb {
   :root { font-size: 15.5px; }
   .view-btn { font-size: .8rem; padding: 8px 8px; }
   .digit-input { font-size: 1.75rem; }
-  .opt-line, .tilt-row { grid-template-columns: 74px minmax(0, 1fr) 50px; gap: 8px; }
+  .opt-line, .tilt-row { grid-template-columns: 74px minmax(0, 1fr) 56px; gap: 8px; }
   .export-row { grid-template-columns: 1fr 1fr; }
   .btn { font-size: .9rem; padding: 11px 6px; }
   .digit-strip { display: none; }

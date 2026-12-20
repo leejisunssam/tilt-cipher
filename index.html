@@ -16,7 +16,7 @@
     <span class="brand-icon" aria-hidden="true">🔐</span>
     <div class="brand-text">
       <h1>기울여 보기 암호</h1>
-      <p>눕혀야 영어 글씨가 보이는 숫자 암호 생성기</p>
+      <p>정면에서는 격자 무늬, 눕혀야 영어 글씨가 보이는 숫자 암호 생성기</p>
     </div>
   </div>
   <div class="digit-strip" aria-hidden="true">
@@ -86,25 +86,34 @@
     <fieldset class="options">
       <legend>글자 모양 · 교란</legend>
 
-      <div class="opt-line">
-        <label class="opt-name" for="optStretch">늘리기 비율</label>
-        <input type="range" id="optStretch" min="4" max="16" step="0.5" value="8">
-        <output id="outStretch" for="optStretch">×8</output>
-      </div>
-      <div class="opt-line">
-        <label class="opt-name" for="optWeight">획 두께</label>
-        <input type="range" id="optWeight" min="0.7" max="1.6" step="0.05" value="1">
-        <output id="outWeight" for="optWeight">보통</output>
-      </div>
-      <div class="opt-line">
-        <span class="opt-name">교란 격자</span>
-        <div class="seg" id="gridSeg" role="group" aria-label="교란 격자">
-          <button type="button" class="seg-btn" data-grid="0" aria-pressed="false">없음</button>
-          <button type="button" class="seg-btn active" data-grid="1" aria-pressed="true">보통</button>
-          <button type="button" class="seg-btn" data-grid="2" aria-pressed="false">강함</button>
+      <div class="level-row">
+        <span class="opt-name">난이도</span>
+        <div class="seg" id="presetSeg" role="group" aria-label="난이도 프리셋">
+          <button type="button" class="seg-btn active" data-level="original" aria-pressed="true">원본 스타일 (정면 숨김)</button>
+          <button type="button" class="seg-btn" data-level="easy" aria-pressed="false">쉬움 (학생용)</button>
         </div>
       </div>
+
+      <div class="opt-line">
+        <label class="opt-name" for="optStretch">늘리기 배율</label>
+        <input type="range" id="optStretch" min="10" max="32" step="0.5" value="24">
+        <output id="outStretch" for="optStretch">×24</output>
+      </div>
+      <div class="opt-line">
+        <label class="opt-name" for="optStroke">획 두께</label>
+        <input type="range" id="optStroke" min="0.14" max="0.6" step="0.01" value="0.33">
+        <output id="outStroke" for="optStroke">0.33%</output>
+      </div>
+      <div class="opt-line">
+        <label class="opt-name" for="optDensity">격자 밀도</label>
+        <input type="range" id="optDensity" min="8" max="36" step="1" value="26">
+        <output id="outDensity" for="optDensity">26줄</output>
+      </div>
       <div class="opt-toggles">
+        <label class="toggle">
+          <input type="checkbox" id="optWobble" checked>
+          <span>손그림 느낌 (미세한 흔들림)</span>
+        </label>
         <label class="toggle">
           <input type="checkbox" id="optSpaces" checked>
           <span>단어 사이 공백</span>
@@ -143,11 +152,11 @@
 
     <div class="tilt-row">
       <label class="opt-name" for="optTilt">눕히기 각도</label>
-      <input type="range" id="optTilt" min="0" max="88" step="0.5" value="82.5">
-      <output id="outTilt" for="optTilt">82.5°</output>
+      <input type="range" id="optTilt" min="0" max="88" step="0.1" value="0">
+      <output id="outTilt" for="optTilt">0°</output>
     </div>
     <div class="tilt-hint">
-      <span id="oneToOne">지금 비율로 1:1이 되는 각도: 82.8°</span>
+      <span id="oneToOne">지금 배율로 1:1이 되는 각도: —</span>
       <button type="button" class="link-btn" id="btnFit">그 각도로 맞추기</button>
     </div>
 
@@ -157,7 +166,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>정면에서는 세로로 늘어난 막대·블록 무늬로 보이고, 아래쪽 가장자리에서 화면(종이)을 눕혀야 글씨가 1:1로 압축되어 나타납니다.</p>
+  <p>정면에서는 글자 기둥이 교란 격자선과 같은 굵기·같은 색이라 격자 무늬로만 보이고, 아래쪽 가장자리에서 화면(종이)을 눕혀야 글씨가 1:1로 압축되어 나타납니다.</p>
   <p>인쇄한 종이는 책상에 눕혀 눈높이를 낮추고 아래쪽에서 바라보면 가장 선명해요.</p>
 </footer>
 
